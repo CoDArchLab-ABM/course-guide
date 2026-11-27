@@ -762,7 +762,7 @@ to create-map
     if (noiseType = "normal")
     [
       ; adds a random amount from a normal distribution with mean minDistOfLandToCenter
-      set coastThreshold random-normal minDistOfLandToCenter (halfSmallerDimension * coastalNoiseLevel / 100)
+      set coastThreshold random-normal minDistOfLandToCenter noiseRange
     ]
 
     ifelse (distance centralPatch < coastThreshold)
