@@ -382,10 +382,7 @@ This connection lets you generate and manage DOIs for GitHub repositories, impro
 ::: {.callout-note collapse="true"}
 #### See also
 
-- @noauthor_referencing_nodate  
-- @noauthor_zenodo_nodate  
 - @noauthor_created_nodate  
-- @noauthor_module-5-open-research-software-and-open-sourcecontent_developmenttask_2md_nodate  
 - @noauthor_issue_nodate  
 :::
 
