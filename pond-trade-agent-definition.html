@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5fdf75e1c6ef98d81f4f39e501c63cf5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1feb9fd04bad1b09867f25472a6dd5fa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -454,11 +454,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#refining-the-specifications-of-the-conceptual-model" id="toc-refining-the-specifications-of-the-conceptual-model" class="nav-link active" data-scroll-target="#refining-the-specifications-of-the-conceptual-model"><span class="header-section-number">17.1</span> Refining the specifications of the conceptual model</a></li>
   <li><a href="#agent-declaration" id="toc-agent-declaration" class="nav-link" data-scroll-target="#agent-declaration"><span class="header-section-number">17.2</span> Agent declaration</a></li>
-  <li><a href="#creating-settlements" id="toc-creating-settlements" class="nav-link" data-scroll-target="#creating-settlements"><span class="header-section-number">17.3</span> Creating <code>settlements</code> 🤔</a></li>
-  <li><a href="#creating-traders" id="toc-creating-traders" class="nav-link" data-scroll-target="#creating-traders"><span class="header-section-number">17.4</span> Creating <code>traders</code> 🤔</a></li>
-  <li><a href="#adapting-setup-initialisation" id="toc-adapting-setup-initialisation" class="nav-link" data-scroll-target="#adapting-setup-initialisation"><span class="header-section-number">17.5</span> Adapting <code>setup</code> (initialisation) 🤔</a></li>
-  <li><a href="#checking-the-milestone-file-step-6" id="toc-checking-the-milestone-file-step-6" class="nav-link" data-scroll-target="#checking-the-milestone-file-step-6"><span class="header-section-number">17.6</span> Checking the milestone File (step 6)</a></li>
-  <li><a href="#check-agent-variable-inheritance" id="toc-check-agent-variable-inheritance" class="nav-link" data-scroll-target="#check-agent-variable-inheritance"><span class="header-section-number">17.7</span> Check agent variable inheritance</a></li>
+  <li><a href="#agent-creation" id="toc-agent-creation" class="nav-link" data-scroll-target="#agent-creation"><span class="header-section-number">17.3</span> Agent creation</a></li>
+  <li><a href="#creating-settlements" id="toc-creating-settlements" class="nav-link" data-scroll-target="#creating-settlements"><span class="header-section-number">17.4</span> Creating <code>settlements</code> 🤔</a></li>
+  <li><a href="#creating-traders" id="toc-creating-traders" class="nav-link" data-scroll-target="#creating-traders"><span class="header-section-number">17.5</span> Creating <code>traders</code> 🤔</a></li>
+  <li><a href="#adapting-setup-initialisation" id="toc-adapting-setup-initialisation" class="nav-link" data-scroll-target="#adapting-setup-initialisation"><span class="header-section-number">17.6</span> Adapting <code>setup</code> (initialisation) 🤔</a></li>
+  <li><a href="#checking-the-milestone-file-step-6" id="toc-checking-the-milestone-file-step-6" class="nav-link" data-scroll-target="#checking-the-milestone-file-step-6"><span class="header-section-number">17.7</span> Checking the milestone File (step 6)</a></li>
+  <li><a href="#check-agent-variable-inheritance" id="toc-check-agent-variable-inheritance" class="nav-link" data-scroll-target="#check-agent-variable-inheritance"><span class="header-section-number">17.8</span> Check agent variable inheritance</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CoDArchLab-ABM/course-guide/edit/main/pond-trade-agent-definition.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
@@ -530,8 +531,22 @@ Caution
 </div>
 </div>
 </section>
-<section id="creating-settlements" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="creating-settlements"><span class="header-section-number">17.3</span> Creating <code>settlements</code> 🤔</h2>
+<section id="agent-creation" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="agent-creation"><span class="header-section-number">17.3</span> Agent creation</h2>
+<p>Our overview of NetLogo’s basics were missing a critical aspect: how to create agents. There are three ways of doing it, the vocabulary depending on the perspective from which the command is made:</p>
+<ul>
+<li><code>create-turtle</code>, <code>create-&lt;BREED&gt;</code>: creates a turtle from the OBSERVER perspective (i.e.&nbsp;in the global-level scope of your code).</li>
+<li><code>sprout-turtle</code>, <code>sprout-&lt;BREED&gt;</code>: creates a turtle from the PATCH perspective (i.e.&nbsp;in the patch-level scope of your code).</li>
+<li><code>hatch-turtle</code>, <code>hatch-&lt;BREED&gt;</code>: creates a turtle from the TURTLE perspective (i.e.&nbsp;in the agent-level scope of your code).</li>
+</ul>
+<p>All three should be followed by an integer number and a optional command block. For example:</p>
+<pre class="netlogo"><code>create-settlements 1 [
+  set label "Hello world!"
+]</code></pre>
+<p>Agent variables will always be initialised with default arbitrary values if they are primitives (e.g.&nbsp;position, color) or as 0, if they were declared by us using <code>&lt;BREED&gt;-own</code>.</p>
+</section>
+<section id="creating-settlements" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="creating-settlements"><span class="header-section-number">17.4</span> Creating <code>settlements</code> 🤔</h2>
 <p>We then write a procedure to create all settlements, which, under the PondTrade specifications, should always be placed in an empty land patch adjacent to at least one water patch (<em>i.e.</em>, coastal settlements).</p>
 <p>Before looking at the solution, try to write the code yourself:</p>
 <ul>
@@ -599,8 +614,8 @@ end</code></pre>
 </div>
 </div>
 </section>
-<section id="creating-traders" class="level2" data-number="17.4">
-<h2 data-number="17.4" class="anchored" data-anchor-id="creating-traders"><span class="header-section-number">17.4</span> Creating <code>traders</code> 🤔</h2>
+<section id="creating-traders" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="creating-traders"><span class="header-section-number">17.5</span> Creating <code>traders</code> 🤔</h2>
 <p>We implement the procedure for creating <code>traders</code>, which calls all settlements to generate several traders proportional to their <code>sizeLevel</code>. We give them a nice sailboat shape and place them randomly inside the pond.</p>
 <p>Before looking at the solution, try to write the code yourself:</p>
 <ul>
@@ -662,8 +677,8 @@ end</code></pre>
 </div>
 </div>
 </section>
-<section id="adapting-setup-initialisation" class="level2" data-number="17.5">
-<h2 data-number="17.5" class="anchored" data-anchor-id="adapting-setup-initialisation"><span class="header-section-number">17.5</span> Adapting <code>setup</code> (initialisation) 🤔</h2>
+<section id="adapting-setup-initialisation" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="adapting-setup-initialisation"><span class="header-section-number">17.6</span> Adapting <code>setup</code> (initialisation) 🤔</h2>
 <p>Add these procedures to <code>setup</code>, after <code>create-map</code>:</p>
 <ul>
 <li>Bring all together in <code>setup</code> (in which order?)<br>
@@ -731,13 +746,13 @@ end</code></pre>
 </div>
 </div>
 </section>
-<section id="checking-the-milestone-file-step-6" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="checking-the-milestone-file-step-6"><span class="header-section-number">17.6</span> Checking the milestone File (step 6)</h2>
+<section id="checking-the-milestone-file-step-6" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="checking-the-milestone-file-step-6"><span class="header-section-number">17.7</span> Checking the milestone File (step 6)</h2>
 <p><img src="assets/screenshots/BlockB_PondTrade_step06_agent-types-interface.png" class="img-fluid" alt="Pond Trade step 6"><br>
 <em>Pond Trade step 6</em></p>
 </section>
-<section id="check-agent-variable-inheritance" class="level2" data-number="17.7">
-<h2 data-number="17.7" class="anchored" data-anchor-id="check-agent-variable-inheritance"><span class="header-section-number">17.7</span> Check agent variable inheritance</h2>
+<section id="check-agent-variable-inheritance" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="check-agent-variable-inheritance"><span class="header-section-number">17.8</span> Check agent variable inheritance</h2>
 <p>Unless specified otherwise, all new turtles created with <code>create-&lt;BREED&gt;</code> or <code>sprout-&lt;BREED&gt;</code> are assigned a random colour. In this case, settlements were created by specific patches with <code>sprout-settlements</code>, and these created traders with <code>hatch-traders</code>. Unlike <code>create</code> and <code>sprout</code>, the <code>hatch</code> command assumes that all variables in common between the creator (<code>turtle</code>) and the created (<code>turtle</code>) are to be inherited.</p>
 <p>To check this after initialising your agents, right-click on top of a trader and select “trader &lt;WHO NUMBER&gt; &gt; inspect trader &lt;WHO NUMBER&gt;”.</p>
 <div class="quarto-figure quarto-figure-center">
