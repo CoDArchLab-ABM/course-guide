@@ -42,6 +42,24 @@ Notice that we intentionally avoid naming the size of settlements as `size`, sin
 
 :::
 
+## Agent creation
+
+Our overview of NetLogo's basics were missing a critical aspect: how to create agents. There are three ways of doing it, the vocabulary depending on the perspective from which the command is made:
+
+* `create-turtle`, `create-<BREED>`: creates a turtle from the OBSERVER perspective (i.e. in the global-level scope of your code).
+* `sprout-turtle`, `sprout-<BREED>`: creates a turtle from the PATCH perspective (i.e. in the patch-level scope of your code).
+* `hatch-turtle`, `hatch-<BREED>`: creates a turtle from the TURTLE perspective (i.e. in the agent-level scope of your code).
+
+All three should be followed by an integer number and a optional command block. For example:
+
+```NetLogo
+create-settlements 1 [
+  set label "Hello world!"
+]
+```
+
+Agent variables will always be initialised with default arbitrary values if they are primitives (e.g. position, color) or as 0, if they were declared by us using `<BREED>-own`.
+
 ## Creating `settlements` 🤔
 
 We then write a procedure to create all settlements, which, under the PondTrade specifications, should always be placed in an empty land patch adjacent to at least one water patch (*i.e.*, coastal settlements).
