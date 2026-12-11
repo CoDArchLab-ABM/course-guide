@@ -466,10 +466,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#refactoring-for-better-modularity" id="toc-refactoring-for-better-modularity" class="nav-link" data-scroll-target="#refactoring-for-better-modularity"><span class="header-section-number">22.4</span> Refactoring for better modularity</a></li>
   <li><a href="#activity" id="toc-activity" class="nav-link" data-scroll-target="#activity"><span class="header-section-number">22.5</span> 🧠 Activity</a>
   <ul class="collapse">
-  <li><a href="#step-1-create-the-folder-structure" id="toc-step-1-create-the-folder-structure" class="nav-link" data-scroll-target="#step-1-create-the-folder-structure"><span class="header-section-number">22.5.1</span> 🧩 <strong>Step 1 — Create the Folder Structure</strong></a></li>
-  <li><a href="#step-2-add-the-__includes-statement" id="toc-step-2-add-the-__includes-statement" class="nav-link" data-scroll-target="#step-2-add-the-__includes-statement"><span class="header-section-number">22.5.2</span> ⚙️ <strong>Step 2 — Add the <code>__includes</code> Statement</strong></a></li>
-  <li><a href="#step-3-split-the-code" id="toc-step-3-split-the-code" class="nav-link" data-scroll-target="#step-3-split-the-code"><span class="header-section-number">22.5.3</span> ✂️ <strong>Step 3 — Split the Code</strong></a></li>
-  <li><a href="#step-4-test-the-modular-model" id="toc-step-4-test-the-modular-model" class="nav-link" data-scroll-target="#step-4-test-the-modular-model"><span class="header-section-number">22.5.4</span> 🧪 <strong>Step 4 — Test the Modular Model</strong></a></li>
+  <li><a href="#step-1-create-the-folder-structure" id="toc-step-1-create-the-folder-structure" class="nav-link" data-scroll-target="#step-1-create-the-folder-structure"><span class="header-section-number">22.5.1</span> 🧩 <strong>Step 1 — Create the folder structure</strong></a></li>
+  <li><a href="#step-2-add-the-__includes-statement" id="toc-step-2-add-the-__includes-statement" class="nav-link" data-scroll-target="#step-2-add-the-__includes-statement"><span class="header-section-number">22.5.2</span> ⚙️ <strong>Step 2 — Add the <code>__includes</code> statement</strong></a></li>
+  <li><a href="#step-3-splitcut-and-paste-the-code" id="toc-step-3-splitcut-and-paste-the-code" class="nav-link" data-scroll-target="#step-3-splitcut-and-paste-the-code"><span class="header-section-number">22.5.3</span> ✂️ <strong>Step 3 — Split/cut-and-paste the code</strong></a></li>
+  <li><a href="#step-4-test-the-modular-model" id="toc-step-4-test-the-modular-model" class="nav-link" data-scroll-target="#step-4-test-the-modular-model"><span class="header-section-number">22.5.4</span> 🧪 <strong>Step 4 — Test the modular model</strong></a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CoDArchLab-ABM/course-guide/edit/main/pond-trade-modularity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
@@ -520,12 +520,12 @@ ul.task-list li input[type="checkbox"] {
 <blockquote class="blockquote">
 <p><em>NOTE: Storing these files in a subdirectory, like ‘modules’, is not a requirement, but it will be preferable if the model directory contains anything besides a single <code>.nlogox</code> file (e.g., input or output data files, documentation, etc).</em></p>
 </blockquote>
-<p>Each included file may contain any NetLogo code (procedures, reporters, variable declarations). They could even correspond to a single element each (e.g., “setup.nls” containing only the <code>setup</code> procedure). The criteria for splitting those elements and naming the files are ultimately for you to decide. Aim for a reasonable amount of code per file, but this isn’t a hard rule; sometimes grouping or separating elements makes more sense. Using a combination of functions (e.g., “setup”, “data collection”), objects (e.g., “patches”, a given breed of agent), and topics (e.g., vegetation growth, movement, communication) can make good intermediate solutions. Remember why you’re going modular, and think in terms of what helps you pursue those goals.</p>
-<p>When the model (<code>.nlogox</code> file) loads, all included <code>.nls</code> files are <strong>merged into a single shared namespace</strong>, so procedures defined in one file are visible to all others. You can also consult and modify the source code directly in NetLogo; once loaded, it appears in the drop-down list at the top of the “Code” tab.</p>
+<p>Each included file may contain any NetLogo code (procedures, reporters, variable declarations). They could even correspond to a single element each (e.g., “setup.nls” containing only the <code>setup</code> procedure). The criteria for splitting those elements and naming the files are ultimately up to you. Aim for a reasonable amount of code per file, but this isn’t a hard rule; sometimes grouping or separating elements makes more sense. Using a combination of functions (e.g., “setup”, “data collection”), objects (e.g., “patches”, a given breed of agent), and topics (e.g., vegetation growth, movement, communication) can make good intermediate solutions. Remember why you’re going modular, and think about what helps you pursue those goals.</p>
+<p>When the model (<code>.nlogox</code> file) loads, all included <code>.nls</code> files are <strong>merged into a single <a href="https://en.wikipedia.org/wiki/Namespace">namespace</a></strong>, so procedures defined in one file are visible to all others. You can also consult and modify the source code directly in NetLogo; once loaded, it appears in the drop-down list at the top of the “Code” tab.</p>
 </section>
 <section id="breaking-down-the-pond-trade-model" class="level2" data-number="22.3">
 <h2 data-number="22.3" class="anchored" data-anchor-id="breaking-down-the-pond-trade-model"><span class="header-section-number">22.3</span> Breaking Down The Pond Trade Model</h2>
-<p>To break down the <strong>Pond Trade</strong> model developed within one <code>.nlogo</code> file, we can refactor it into modules stored in a structured directory, for example:</p>
+<p>To break down the <strong>Pond Trade</strong> model developed within one <code>.nlogox</code> file, we can refactor it into modules stored in a structured directory, for example:</p>
 <pre><code>PondTrade/
 ├── PondTrade.nlogox              ; main file (interface + globals + includes)
 └── modules/
@@ -544,11 +544,11 @@ ul.task-list li input[type="checkbox"] {
   "modules/PondTrade/traders.nls"
   "modules/PondTrade/output.nls"
 ]</code></pre>
-<p>Each <code>.nls</code> file then contains code that is more closely related, even though they are inevitably connected to others. For example, <code>map.nls</code> stores <code>create-map</code> and <code>smooth-coast-line</code>, but while <code>smooth-coast-line</code> is only called by <code>create-map</code>, <code>create-map</code> in turn is called by <code>setup</code>.</p>
+<p>Each <code>.nls</code> file contains code that is more closely related, though it is inevitably connected to others. For example, <code>map.nls</code> stores <code>create-map</code> and <code>smooth-coast-line</code>, but while <code>smooth-coast-line</code> is only called by <code>create-map</code>, <code>create-map</code> in turn is called by <code>setup</code>.</p>
 <p>This structure makes it easier to focus on specific model components, understand or modify them, without being overwhelmed by the entire codebase.</p>
 <section id="shared-utilities" class="level3" data-number="22.3.1">
 <h3 data-number="22.3.1" class="anchored" data-anchor-id="shared-utilities"><span class="header-section-number">22.3.1</span> Shared Utilities</h3>
-<p>You can store functions that are used in multiple models by storing them in an specific directory and referencing it in the main <code>__includes</code> list of different <code>.nlogox</code> files.</p>
+<p>You can store functions used in multiple models in a specific directory and reference them in the main <code>__includes</code> list of different <code>.nlogox</code> files.</p>
 <p>For example, we can store <code>commonProcedure.nls</code> in a <code>utils</code> subdirectory inside a larger directory containing subdirectories for two models:</p>
 <pre><code>my models/
 ├──PondTrade/
@@ -569,12 +569,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="refactoring-for-better-modularity" class="level2" data-number="22.4">
 <h2 data-number="22.4" class="anchored" data-anchor-id="refactoring-for-better-modularity"><span class="header-section-number">22.4</span> Refactoring for better modularity</h2>
-<p>Once we split our code into logical parts, we might gain useful insights into how to better respect modularity without changing the code behaviour. We have one such case in <code>map.nls</code>.</p>
+<p>Once we split our code into logical parts, we might gain useful insights into how to better respect modularity without changing the code behaviour. One such case is in <code>map.nls</code>.</p>
 <p>Here are the call paths involving the two procedures in this file:</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="grViz html-widget html-fill-item" id="htmlwidget-7285008da685490b7797" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-7285008da685490b7797">{"x":{"diagram":"digraph procedureCalls {\n  node [style=filled];\n    \n\n  subgraph cluster_map {\n    label = \"map\";\n    color=blue\n    smooth [label=\"smooth-coast-line\"];\n    create [label=\"create-map\"];\n  }\n\n  subgraph cluster_main {\n    label = \"main\";\n    node [style=filled];\n    color=red\n    setup;\n    go;\n  }\n  \n  subgraph cluster_routes {\n    label=\"routes\";\n    node [style=filled];\n    color=green\n    topproc [label=\"...\"];\n    assignpc [label=\"assign-path-cost\"];\n    bottomproc [label=\"...\"];\n  }\n  \n  \n  create -> setup;\n  smooth -> create;\n  topproc -> setup;\n  bottomproc -> go;\n  assignpc -> create;\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div class="grViz html-widget html-fill-item" id="htmlwidget-37800e092f27c34f5c73" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-37800e092f27c34f5c73">{"x":{"diagram":"digraph procedureCalls {\n  node [style=filled];\n    \n\n  subgraph cluster_map {\n    label = \"map\";\n    color=blue\n    smooth [label=\"smooth-coast-line\"];\n    create [label=\"create-map\"];\n  }\n\n  subgraph cluster_main {\n    label = \"main\";\n    node [style=filled];\n    color=red\n    setup;\n    go;\n  }\n  \n  subgraph cluster_routes {\n    label=\"routes\";\n    node [style=filled];\n    color=green\n    topproc [label=\"...\"];\n    assignpc [label=\"assign-path-cost\"];\n    bottomproc [label=\"...\"];\n  }\n  \n  \n  create -> setup;\n  smooth -> create;\n  topproc -> setup;\n  bottomproc -> go;\n  assignpc -> create;\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>We can see that <code>assign-path-cost</code> has an ambiguous position: it is clearly related to route calculation, but it’s called in <code>map</code>, inside <code>create-map</code>, not in another procedure in <code>routes</code> or directly in <code>setup</code>.</p>
@@ -625,28 +625,28 @@ end</code></pre>
 <p>Refactor another model using <code>__includes</code>. The <em>Artificial Anasazi</em> model is a good example, but feel free to use another model.</p>
 <p>Here is a short summary of the steps you should follow:</p>
 <section id="step-1-create-the-folder-structure" class="level3" data-number="22.5.1">
-<h3 data-number="22.5.1" class="anchored" data-anchor-id="step-1-create-the-folder-structure"><span class="header-section-number">22.5.1</span> 🧩 <strong>Step 1 — Create the Folder Structure</strong></h3>
+<h3 data-number="22.5.1" class="anchored" data-anchor-id="step-1-create-the-folder-structure"><span class="header-section-number">22.5.1</span> 🧩 <strong>Step 1 — Create the folder structure</strong></h3>
 <ol type="1">
 <li>Make a new directory.</li>
 <li>Inside it, create a <code>modules</code> subdirectory.</li>
-<li>Copy your original model <code>.nlogox</code> file.</li>
+<li>Copy the original model <code>.nlogox</code> file (if the model is in NetLogo’s model library, you just need to save it in this new directory).</li>
 </ol>
 <pre><code>newModelDirectory/
 ├── modelCopy.nlogox
 └── modules/</code></pre>
 </section>
 <section id="step-2-add-the-__includes-statement" class="level3" data-number="22.5.2">
-<h3 data-number="22.5.2" class="anchored" data-anchor-id="step-2-add-the-__includes-statement"><span class="header-section-number">22.5.2</span> ⚙️ <strong>Step 2 — Add the <code>__includes</code> Statement</strong></h3>
+<h3 data-number="22.5.2" class="anchored" data-anchor-id="step-2-add-the-__includes-statement"><span class="header-section-number">22.5.2</span> ⚙️ <strong>Step 2 — Add the <code>__includes</code> statement</strong></h3>
 <p>At the very top of <code>modelCopy.nlogox</code>, add:</p>
 <pre class="netlogo"><code>__includes [
-  "modules/setup.nls"
+  ;"modules/setup.nls"
   ...
 ]</code></pre>
-<p>This tells NetLogo to merge these modules into one program when the model loads.</p>
+<p>Leave the file name commented out until you create it.</p>
 </section>
-<section id="step-3-split-the-code" class="level3" data-number="22.5.3">
-<h3 data-number="22.5.3" class="anchored" data-anchor-id="step-3-split-the-code"><span class="header-section-number">22.5.3</span> ✂️ <strong>Step 3 — Split the Code</strong></h3>
-<p>Now open <code>modelCopy.nlogo</code> and <strong>move procedures</strong> one at a time into new <code>.nls</code> files in <code>modules/</code> (create these as TXT files, then change the file extension; opening the entire folder in an IDE makes this easier). With the <code>.nlogox</code> file always open, save and check for errors each time you separate a module.</p>
+<section id="step-3-splitcut-and-paste-the-code" class="level3" data-number="22.5.3">
+<h3 data-number="22.5.3" class="anchored" data-anchor-id="step-3-splitcut-and-paste-the-code"><span class="header-section-number">22.5.3</span> ✂️ <strong>Step 3 — Split/cut-and-paste the code</strong></h3>
+<p>Now open <code>modelCopy.nlogox</code> and <strong>move procedures</strong> one at a time into new <code>.nls</code> files in <code>modules/</code> (create these as TXT files, then change the file extension; opening the entire folder in an IDE makes this easier). With the <code>.nlogox</code> file always open, save and check for errors each time you separate a module.</p>
 <p>Here are a few examples of modules:</p>
 <table class="caption-top table">
 <colgroup>
@@ -698,7 +698,7 @@ end</code></pre>
 <p>To go fully modular, the final version of the new <code>.nlogox</code> file should contain only the <code>__includes</code> directive and all <code>breed</code> and variable declarations.</p>
 </section>
 <section id="step-4-test-the-modular-model" class="level3" data-number="22.5.4">
-<h3 data-number="22.5.4" class="anchored" data-anchor-id="step-4-test-the-modular-model"><span class="header-section-number">22.5.4</span> 🧪 <strong>Step 4 — Test the Modular Model</strong></h3>
+<h3 data-number="22.5.4" class="anchored" data-anchor-id="step-4-test-the-modular-model"><span class="header-section-number">22.5.4</span> 🧪 <strong>Step 4 — Test the modular model</strong></h3>
 <ol type="1">
 <li>Check that it runs exactly like the original version.</li>
 <li>If an error appears such as <em>“Nothing named CLAMP01”</em>, ensure that the file containing that procedure (<code>utils.nls</code>) is listed in the <code>__includes</code>.</li>
