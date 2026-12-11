@@ -1,6 +1,6 @@
 # Identifying and formatting submodels {#pond-trade-submodelling}
 
-In the early stages of model development, it is common to work within a **single `.nlogo` file**. This approach keeps all code—setup, agent logic, data collection, and plotting—in one place, which is convenient for learning and experimentation. However, as models grow in complexity, maintaining a long monolithic file becomes difficult.
+In the early stages of model development, it is common to work within a **single `.nlogox` file**. This approach keeps all code—setup, agent logic, data collection, and plotting—in one place, which is convenient for learning and experimentation. However, as models grow in complexity, maintaining a long monolithic file becomes difficult.
 To make large projects easier to navigate, debug, and extend, **NetLogo allows modularisation** through the `__includes` directive.
 
 ## Why Modularise?
@@ -17,7 +17,7 @@ This has major benefits for **transparent and replicable research**. Instead of 
 ## The `__includes` Directive
 
 NetLogo allows a model to load additional source files (`.nls`, for *NetLogo Source*) at runtime.
-The syntax, placed at the top of your main `.nlogo` file, is:
+The syntax, placed at the top of your main `.nlogox` file, is:
 
 ```netlogo
 __includes [
@@ -28,11 +28,11 @@ __includes [
 ]
 ```
 
->*NOTE: Storing these files in a subdirectory, like 'modules', is not a requirement, but it will be preferable if the model directory contains anything besides a single `.nlogo` file (e.g., input or output data files, documentation, etc).*
+>*NOTE: Storing these files in a subdirectory, like 'modules', is not a requirement, but it will be preferable if the model directory contains anything besides a single `.nlogox` file (e.g., input or output data files, documentation, etc).*
 
 Each included file may contain any NetLogo code (procedures, reporters, variable declarations). They could even correspond to a single element each (e.g., "setup.nls" containing only the `setup` procedure). The criteria for splitting those elements and naming the files are ultimately for you to decide. Aim for a reasonable amount of code per file, but this isn't a hard rule; sometimes grouping or separating elements makes more sense. Using a combination of functions (e.g., "setup", "data collection"), objects (e.g., "patches", a given breed of agent), and topics (e.g., vegetation growth, movement, communication) can make good intermediate solutions. Remember why you're going modular, and think in terms of what helps you pursue those goals.
 
-When the model (`.nlogo` file) loads, all included `.nls` files are **merged into a single shared namespace**, so procedures defined in one file are visible to all others. You can also consult and modify the source code directly in NetLogo; once loaded, it appears in the drop-down list at the top of the "Code" tab.
+When the model (`.nlogox` file) loads, all included `.nls` files are **merged into a single shared namespace**, so procedures defined in one file are visible to all others. You can also consult and modify the source code directly in NetLogo; once loaded, it appears in the drop-down list at the top of the "Code" tab.
 
 ## Breaking Down The Pond Trade Model
 
@@ -40,7 +40,7 @@ To break down the **Pond Trade** model developed within one `.nlogo` file, we ca
 
 ```
 PondTrade/
-├── PondTrade.nlogo              ; main file (interface + globals + includes)
+├── PondTrade.nlogox              ; main file (interface + globals + includes)
 └── modules/
     ├── main.nls                 ; strictly, setup and go procedures
     ├── map.nls                  ; Map and terrain generation
@@ -50,7 +50,7 @@ PondTrade/
     └── traders.nls              ; trader creation, activation, movement, and trading logic
 ```
 
-Inside the main model:
+Inside the `nlogox` file:
 
 ```netlogo
 __includes [
@@ -70,7 +70,7 @@ This structure makes it easier to focus on specific model components, understand
 ### Shared Utilities
 
 All included files share the same namespace.
-Therefore, you can store **common utility functions** in a single shared file and reference it in the main `__includes` list of different models or `.nlogo` files.
+Therefore, you can store **common utility functions** in a single shared file and reference it in the main `__includes` list of different models or `.nlogox` files.
 
 For example, we can store `commonProcedure.nls` in a `utils` subdirectory inside a larger directory containing subdirectories for two models:
 
@@ -202,17 +202,17 @@ Here is a short summary of the steps you should follow:
 
 1. Make a new directory.
 2. Inside it, create a `modules` subdirectory.
-3. Copy your original model `.nlogo` file.
+3. Copy your original model `.nlogox` file.
 
 ```
 newModelDirectory/
-├── modelCopy.nlogo
+├── modelCopy.nlogox
 └── modules/
 ```
 
 ### ⚙️ **Step 2 — Add the `__includes` Statement**
 
-At the very top of `modelCopy.nlogo`, add:
+At the very top of `modelCopy.nlogox`, add:
 
 ```netlogo
 __includes [
@@ -225,7 +225,7 @@ This tells NetLogo to merge these modules into one program when the model loads.
 
 ### ✂️ **Step 3 — Split the Code**
 
-Now open `modelCopy.nlogo` and **move procedures** one at a time into new `.nls` files in `modules/` (create these as TXT files, then change the file extension; opening the entire folder in an IDE makes this easier). With the `.nlogo` file always open, save and check for errors each time you separate a module. 
+Now open `modelCopy.nlogo` and **move procedures** one at a time into new `.nls` files in `modules/` (create these as TXT files, then change the file extension; opening the entire folder in an IDE makes this easier). With the `.nlogox` file always open, save and check for errors each time you separate a module. 
 
 Here are a few examples of modules:
 
@@ -241,7 +241,7 @@ Here are a few examples of modules:
 Remember — **you do not need to re-declare globals** or interface variables in every file.
 All modules share the same namespace once included.
 
-To go fully modular, the final version of the new `.nlogo` file should contain only the `__includes` directive and all `breed` and variable declarations. 
+To go fully modular, the final version of the new `.nlogox` file should contain only the `__includes` directive and all `breed` and variable declarations. 
 
 ### 🧪 **Step 4 — Test the Modular Model**
 
