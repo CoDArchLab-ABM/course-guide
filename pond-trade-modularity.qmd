@@ -69,24 +69,23 @@ This structure makes it easier to focus on specific model components, understand
 
 ### Shared Utilities
 
-All included files share the same namespace.
-Therefore, you can store **common utility functions** in a single shared file and reference it in the main `__includes` list of different models or `.nlogox` files.
+You can store functions that are used in multiple models by storing them in an specific directory and referencing it in the main `__includes` list of different `.nlogox` files.
 
 For example, we can store `commonProcedure.nls` in a `utils` subdirectory inside a larger directory containing subdirectories for two models:
 
 ```
 my models/
 ├──PondTrade/
-|   ├── PondTrade.nlogo
+|   ├── PondTrade.nlogox
 |   └── modules/
 └──OtherModel/
-|   ├── PondTrade.nlogo
+|   ├── OtherModel.nlogox
 |   └── modules/
 └──utils/
     └──commonProcedure.nls
 ```
 
-And then use it in 
+And then include it as:
 
 ```netlogo
 __includes [
