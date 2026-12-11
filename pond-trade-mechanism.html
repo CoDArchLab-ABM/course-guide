@@ -490,7 +490,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Settlements produce goods, and they decay over time.<br>
 </li>
-<li>Traders choose destination✅, load, move✅ and unload goods.<br>
+<li>Traders choose destination (done ✅), load, move (done ✅) and unload goods.<br>
 </li>
 <li>Settlements’ size increases with goods and decays otherwise.<br>
 </li>
@@ -813,7 +813,7 @@ Note
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The key addition is that now we will have to differentiate, for each settlement, between <code>currentNumberOfTraders</code> and <code>potentialNumberOfTraders</code>, and update these according <code>sizeLevel</code>. To wrap this up, we implement an update procedure specifically for settlements (<code>update-settlements</code>).</p>
+<p>The key addition is that now we will have to differentiate, for each settlement, between <code>currentNumberOfTraders</code> and <code>potentialNumberOfTraders</code>, and update these according to <code>sizeLevel</code>. To wrap this up, we implement an update procedure specifically for settlements (<code>update-settlements</code>).</p>
 <p>We also need to manage traders left outside the maximum value for their base settlement. We create the tag <code>isActivated</code> to avoid creating and deleting too many traders in the same simulation run (i.e., it might become a problem as <code>who</code> numbers grow).</p>
 <pre class="netlogo"><code>settlements-own
 [
