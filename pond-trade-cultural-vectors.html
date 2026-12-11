@@ -837,7 +837,7 @@ to update-settlements
     ]
 
     ; add variation to the settlement traits (mutation)
-    mutate-traits
+    ; mutate-traits ; PLACEHOLDER
   ]
 
 end
@@ -900,7 +900,7 @@ end</code></pre>
 </section>
 <section id="implementing-undirected-variation" class="level2" data-number="20.6">
 <h2 data-number="20.6" class="anchored" data-anchor-id="implementing-undirected-variation"><span class="header-section-number">20.6</span> Implementing undirected variation 🤔</h2>
-<p>For proper cultural evolution, we need another mechanism that modifies cultural vectors randomly over time (undirected variation).</p>
+<p>For proper cultural evolution, we need another mechanism that modifies cultural vectors randomly over time (undirected variation or <em>mutation</em>).</p>
 <p>Our goal here will be to implement the following:</p>
 <ul>
 <li>A mechanism that adds random variation to the cultural traits of settlements at each time step</li>
@@ -913,6 +913,7 @@ end</code></pre>
 </li>
 <li>Do these traits need to be bound to a specific range?</li>
 </ul>
+<p>Notice that we already left a placeholder inside <code>update-settlements</code>, so you can focus on implementing a <code>mutate-traits</code> procedure.</p>
 <p><strong>Solution</strong>:</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
