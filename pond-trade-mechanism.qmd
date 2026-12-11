@@ -5,7 +5,7 @@ We now reach the "spicy" part of Pond Trade's development. Until this point, set
 Remember that the core dynamics of the first-tier conceptual model consisted of two overlapping feedback loops. It could be decomposed as:
 
 - Settlements produce goods, and they decay over time.  
-- Traders choose destination✅, load, move✅ and unload goods.  
+- Traders choose destination (done ✅), load, move (done ✅) and unload goods.  
 - Settlements' size increases with goods and decays otherwise.  
 - Settlements get more or fewer traders depending on their size.  
 
@@ -308,7 +308,7 @@ Things to consider:
 
 ::: {.callout-note collapse="true"}
 
-The key addition is that now we will have to differentiate, for each settlement, between `currentNumberOfTraders` and `potentialNumberOfTraders`, and update these according `sizeLevel`. To wrap this up, we implement an update procedure specifically for settlements (`update-settlements`).
+The key addition is that now we will have to differentiate, for each settlement, between `currentNumberOfTraders` and `potentialNumberOfTraders`, and update these according to `sizeLevel`. To wrap this up, we implement an update procedure specifically for settlements (`update-settlements`).
 
 We also need to manage traders left outside the maximum value for their base settlement. We create the tag `isActivated` to avoid creating and deleting too many traders in the same simulation run (i.e., it might become a problem as `who` numbers grow).
 
