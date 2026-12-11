@@ -2,7 +2,7 @@
 
 ## Evidence and case study
 
-With a generic conceptual model that defines the phenomenon and mechanism, we select a case study that offers both a real-world context and archaeological data to which we can adapt the Pond Trade model.
+Using a generic conceptual model that defines the phenomenon and mechanism, we select a case study that offers both a real-world context and archaeological data to adapt the Pond Trade model.
 
 ::: {.callout-note}
 
@@ -10,7 +10,7 @@ With a generic conceptual model that defines the phenomenon and mechanism, we se
 
 **Summary (by Google NotebookLM)**
 
-This research article investigates socio-political organisation in south-central Crete during the late Prepalatial period (ca. 2300–1850 BC), a period before the well-documented Minoan palaces. Employing spatial interaction models and regression-based predictive modelling, the authors analyse settlement patterns and artefact distributions (specifically Minoan seals) to identify potential local power centres. The study addresses the challenges of incomplete archaeological data by incorporating simulated settlement locations, improving analytical accuracy. The findings suggest three to four local power centres, rather than a single dominant centre, during the late Prepalatial period, with a shift toward a single dominant centre at Phaistos in the subsequent Protopalatial period. The study highlights the combined use of computational modelling and material culture evidence to understand past socio-political dynamics.
+This research article investigates socio-political organisation in south-central Crete during the late Prepalatial period (ca. 2300–1850 BC), a period before the well-documented Minoan palaces. Employing spatial interaction models and regression-based predictive modelling, the authors analyse settlement patterns and artefact distributions (specifically Minoan seals) to identify potential local power centres. The study addresses incomplete archaeological data by incorporating simulated settlement locations, improving analytical accuracy. The findings suggest three to four local power centres, rather than a single dominant centre, during the late Prepalatial period, with a shift toward a single dominant centre at Phaistos in the subsequent Protopalatial period. The study highlights the combined use of computational modelling and material culture evidence to understand past socio-political dynamics.
 
 **Takeaways for our conceptual model**
 
@@ -23,15 +23,15 @@ This research article investigates socio-political organisation in south-central
 
 ::: {layout="[[2,1], [1]]"}
 
-<a title="Jebulon, CC0, via Wikimedia Commons" href="https://commons.wikimedia.org/wiki/File:Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg"><img width="512" alt="Mount Ida chain Messara plain from Phaistos Crete Greece" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg/512px-Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg?20150524144116"></a>
+<a href="https://commons.wikimedia.org/wiki/File:Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg" title="Jebulon, CC0, via Wikimedia Commons"><img width="512" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg/960px-Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg/330px-Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 330w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg/960px-Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg/1280px-Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg/3840px-Mount_Ida_chain_Messara_plain_from_Phaistos_Crete_Greece.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=thumbnail 3840w" sizes="auto" loading="lazy" alt="Mount Ida chain Messara plain from Phaistos Crete Greece"></a>
 
 <a title="Gobbler and User:Sting, CC BY-SA 4.0 &lt;https://creativecommons.org/licenses/by-sa/4.0&gt;, via Wikimedia Commons" href="https://commons.wikimedia.org/wiki/File:Creta_centrale.png"><img width="512" alt="Creta centrale" src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Creta_centrale.png?20121229183500"></a>
 
 :::
 
-Since @paliou_evolving_2016 also tackles research questions on settlement patterns and interactions, the study offers us an opportunity to compare ABM with other approaches, such as the gravity spatial interaction models referenced in the original study. Hopefully, you will gain an intuitive perception of the advantages and caveats of ABM compared with more analytical or data-driven approaches.
+Since @paliou_evolving_2016 also tackles research questions on settlement patterns and interactions, the study offers us an opportunity to compare ABM with other approaches, such as the gravity spatial interaction models referenced in the original study. Hopefully, you will gain an intuitive sense of ABM's advantages and caveats compared with more analytical or data-driven approaches.
 
-With site distributions and artifactual classifications, archaeology offers an opportunity for us to estimate aspects such as population density and economic and cultural interactions. However, to relate the socio-ecological past to the material evidence in the present, we must inevitably use an explanatory model. Many published models are relevant to this topic, several already mentioned by @paliou_evolving_2016. However, few are formalised to some extent, and fewer are available as reusable implementations. Luckily, some of these are ABM models (see [ABM in archaeology](#intro-abm-arch) and References).
+With site distributions and artifactual classifications, archaeology offers an opportunity for us to estimate aspects such as population density and economic and cultural interactions. However, to relate the socio-ecological past to the material evidence in the present, we must inevitably use an explanatory model. Many published models are relevant to this topic, several of which @paliou_evolving_2016 already mentioned. However, few are formalised to some extent, and fewer are available as reusable implementations. Luckily, some of these are ABM models (see [ABM in archaeology](#intro-abm-arch) and References).
 
 Our objective in adapting the Pond Trade model to this case study is to deepen our understanding of settlement growth and the formation of local polities in this crucial period, preceding the Minoan palatial institution. As in the original paper, we will need to assume a series of conditions and behaviour rules, considered valid for this context, given historical and anthropological parallels. However, in an agent-based model, we can make such assumptions more explicit as part of the model and, thus, testable as an explanation.
 
@@ -48,7 +48,7 @@ In addition to the core mechanism, we must consider another aspect to better app
 
 The Pond Trade model has several caveats. Like any other model, it is incomplete and greatly simplifies those aspects of reality that we *chose* not to prioritise. One of the most significant simplifications is that each settlement's production is only dependent on a general term of productivity, independent of the land accessible to its inhabitants.
 
-This limitation is not a significant problem if we are dealing with straightforward terrain, as in the original Pond Trade, where we only differentiate between land and water. However, we eventually aim to apply the model to a specific region using available geographical and archaeological data. Therefore, we lay out a potential expansion of the original Pond Trade, which will let us factor in the diversity of land productivity around settlements.  
+This limitation is not a significant problem for simple terrain, such as the original Pond Trade, where we only differentiate between land and water. However, we eventually aim to apply the model to a specific region using available geographical and archaeological data, allowing us to answer more specific research questions. Therefore, we lay out a potential expansion of the original Pond Trade that lets us factor in the diversity of land productivity around settlements.  
 
 *Mechanisms*:  
 
@@ -60,7 +60,7 @@ This limitation is not a significant problem if we are dealing with straightforw
 ![Expanded Pond Trade conceptual model at the start](assets/images/0_conceptAtStart_expanded.png)  
 *Expanded Pond Trade conceptual model at start*
 
-Notice that, with this expansion, we are again introducing a positive feedback loop or splitting the one that already involves production. This time, however, instead of relying on a global parameter, we regulate the process through a location-specific value (*i.e.*, land productivity).
+Notice that, with this expansion, we again introduce a positive feedback loop, or split the one that already involves production. This time, however, instead of relying on a global parameter, we regulate the process through a location-specific value (*i.e.*, land productivity).
 
 *Expected dynamics*: production is 'grounded', *i.e.*, dependent on each settlement catchment area size and productivity
 
