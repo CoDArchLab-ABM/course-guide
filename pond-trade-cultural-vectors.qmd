@@ -172,7 +172,7 @@ With these changes, the model dynamics will now include a general cultural conve
 
 According to our initial conceptual model, the next logical step is to implement a mechanism for undirected variation. We can easily include this by adding noise to each trait's value at each time step. As with transmission, we could regulate it by a global parameter for trait mutation rate. However, we may already have too many global parameters, which we can easily conceive as varying widely across settlements. Thus, we break our plan once again to explore an idea emerging during implementation, like when we defined `frequencyOverQuality`: *what if* most of the parameters regulating settlement and trader properties were implemented as traits at the settlement level, recorded in `culturalVector`, and allowed to evolve? 🤯 Doing this would enable us to represent a more realistic diversity among settlements (i.e. *traditions*), as well as explore the implications of cultural transmission in trade when traits are *not* neutral. Will any kind of selection process be observable? 
 
-To internalise most parameters as trait values in `culturalVector`, we must convert all former parameters into *hyperparameters*, *i.e.* those values that will be used only to set a range of variation of the settlement-specific values. Even though we still did not implement trait mutation in step 10, we should already consider a `traitMutationRate` as noted in our conceptual model.
+To internalise most parameters as trait values in `culturalVector`, we must convert all former parameters into *hyperparameters*, *i.e.* those values that will be used only to set a range of variation of the settlement-specific values. Even though we still did not implement trait mutation, we should already consider a `traitMutationRate` as noted in our conceptual model.
 
 | *before* (step 10) | *after* (step 11) |
 | --- | --- |
@@ -190,7 +190,7 @@ Our goal here will be to implement the following:
 
 - Create all new hyperparameters in the interface  
 - Create all new traits in `culturalVector`  
-- Implement the new traits in the model logic (including trait mutation)
+- Implement the new traits in the model logic (skip trait mutation for now)
 - Visualise the new traits using histograms  
 
 Before looking at the solution, could you try to write the code yourself? 
