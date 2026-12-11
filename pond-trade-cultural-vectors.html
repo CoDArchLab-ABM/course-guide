@@ -682,7 +682,7 @@ end</code></pre>
 <section id="converting-parameters-into-functional-agent-traits" class="level2" data-number="20.4">
 <h2 data-number="20.4" class="anchored" data-anchor-id="converting-parameters-into-functional-agent-traits"><span class="header-section-number">20.4</span> Converting parameters into functional agent traits</h2>
 <p>According to our initial conceptual model, the next logical step is to implement a mechanism for undirected variation. We can easily include this by adding noise to each trait’s value at each time step. As with transmission, we could regulate it by a global parameter for trait mutation rate. However, we may already have too many global parameters, which we can easily conceive as varying widely across settlements. Thus, we break our plan once again to explore an idea emerging during implementation, like when we defined <code>frequencyOverQuality</code>: <em>what if</em> most of the parameters regulating settlement and trader properties were implemented as traits at the settlement level, recorded in <code>culturalVector</code>, and allowed to evolve? 🤯 Doing this would enable us to represent a more realistic diversity among settlements (i.e.&nbsp;<em>traditions</em>), as well as explore the implications of cultural transmission in trade when traits are <em>not</em> neutral. Will any kind of selection process be observable?</p>
-<p>To internalise most parameters as trait values in <code>culturalVector</code>, we must convert all former parameters into <em>hyperparameters</em>, <em>i.e.</em> those values that will be used only to set a range of variation of the settlement-specific values. Even though we still did not implement trait mutation in step 10, we should already consider a <code>traitMutationRate</code> as noted in our conceptual model.</p>
+<p>To internalise most parameters as trait values in <code>culturalVector</code>, we must convert all former parameters into <em>hyperparameters</em>, <em>i.e.</em> those values that will be used only to set a range of variation of the settlement-specific values. Even though we still did not implement trait mutation, we should already consider a <code>traitMutationRate</code> as noted in our conceptual model.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -723,7 +723,7 @@ end</code></pre>
 </li>
 <li>Create all new traits in <code>culturalVector</code><br>
 </li>
-<li>Implement the new traits in the model logic (including trait mutation)</li>
+<li>Implement the new traits in the model logic (skip trait mutation for now)</li>
 <li>Visualise the new traits using histograms</li>
 </ul>
 <p>Before looking at the solution, could you try to write the code yourself?</p>
