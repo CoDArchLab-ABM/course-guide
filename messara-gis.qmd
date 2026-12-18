@@ -20,7 +20,7 @@ We are using:
 
 - Two shapefiles containing point coordinates of various archaeological sites in the region, corresponding to two aggregated periods (see [Minoan Chronology](https://en.wikipedia.org/wiki/Minoan_chronology)):  
   - `EMIII_MMIAsites.shp`: Prepalatial sites (Early Minoan III to Middle Minoan IA)  
-	- `MMIBsites.shp`: Middle Minoan IB sites  
+  - `MMIBsites.shp`: Middle Minoan IB sites  
 - `dem15.asc`: Elevation data (Digital Elevation Model) at 15m resolution
 - `rivers.shp`: Major rivers and streams in Messara Valley
 
