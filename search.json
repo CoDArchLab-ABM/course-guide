@@ -1723,7 +1723,7 @@
     "href": "messara-gis.html#datasets",
     "title": "24  Importing spatial data: elevation and site data",
     "section": "24.2 Datasets",
-    "text": "24.2 Datasets\nThe files in “data/Cretedata/” were offered by Prof. Eleftheria Paliou (University of Cologne). Site coordinates were shifted randomly to protect vulnerable sites.\nWe are using:\n\nTwo shapefiles containing point coordinates of various archaeological sites in the region, corresponding to two aggregated periods (see Minoan Chronology):\n\nEMIII_MMIAsites.shp: Prepalatial sites (Early Minoan III to Middle Minoan IA)\n\nMMIBsites.shp: Middle Minoan IB sites\n\n\n\ndem15.asc: Elevation data (Digital Elevation Model) at 15m resolution\nrivers.shp: Major rivers and streams in Messara Valley",
+    "text": "24.2 Datasets\nThe files in “data/Cretedata/” were offered by Prof. Eleftheria Paliou (University of Cologne). Site coordinates were shifted randomly to protect vulnerable sites.\nWe are using:\n\nTwo shapefiles containing point coordinates of various archaeological sites in the region, corresponding to two aggregated periods (see Minoan Chronology):\n\nEMIII_MMIAsites.shp: Prepalatial sites (Early Minoan III to Middle Minoan IA)\n\nMMIBsites.shp: Middle Minoan IB sites\n\n\ndem15.asc: Elevation data (Digital Elevation Model) at 15m resolution\nrivers.shp: Major rivers and streams in Messara Valley",
     "crumbs": [
       "Messara Trade (I): case, design and spatial input data",
       "<span class='chapter-number'>24</span>  <span class='chapter-title'>Importing spatial data: elevation and site data</span>"
