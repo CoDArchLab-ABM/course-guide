@@ -14,7 +14,7 @@ We will only reference a few aspects of GIS in NetLogo. You will find useful exa
 
 ## Datasets
 
-The files in "data/Cretedata/" were distributed during our in-person session, courtesy of Prof. Eleftheria Paliou (University of Cologne). We randomly shifted site coordinates in QGIS for online publication after the session.
+The files in "data/Cretedata/" were offered by Prof. Eleftheria Paliou (University of Cologne). Site coordinates were shifted randomly to protect vulnerable sites.
 
 We are using:
 
